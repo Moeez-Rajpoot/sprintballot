@@ -36,6 +36,14 @@ export function buildRoutes(reader: GovernanceReader): Router {
     res.status(201).json(result);
   });
 
+  router.post('/auth/verify-email', async (req, res) => {
+    res.json(await auth.verifyEmail(req.body));
+  });
+
+  router.post('/auth/resend-code', async (req, res) => {
+    res.json(await auth.resendVerificationCode(req.body));
+  });
+
   router.post('/auth/login', async (req, res) => {
     const result = await auth.login(req.body);
     res.json(result);

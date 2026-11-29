@@ -60,7 +60,6 @@ if ($psqlExe -and $deployed -match '^0x[0-9a-fA-F]{40}$') {
 } else { Say "WARNING: psql or the deployment address was not found, so old proposals were not cleared." }
 
 Push-Location "$Root\backend"
-Invoke-Expression "$backendEnv; npm run --silent seed";    if ($LASTEXITCODE -ne 0) { throw "seed failed" }
 Pop-Location
 
 # 4. Back end

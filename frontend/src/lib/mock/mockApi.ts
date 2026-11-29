@@ -259,6 +259,9 @@ function syncFromChain(proposal: DbProposal, txHash?: string) {
 // The fake API
 // =====================================================================
 
+// In mock mode no email is sent: every new account gets this code (the verify page shows it).
+export const MOCK_CODE = '123456';
+
 export function createMockApi(): Api {
   return {
     async getConfig(): Promise<AppConfig> {
@@ -287,10 +290,26 @@ export function createMockApi(): Api {
         password: password,
         walletAddress: null,
         canCreateProjects: true,
+        pendingCode: MOCK_CODE,
       };
       db.users.push(user);
       saveDb();
-      return { token: `mock-${user.id}`, user: { id: user.id, name: name, email: email } };
+      return { verificationRequired: true as const, email: email };
+    },
+
+    async verifyEmail({ email, code }) {
+      await pause();
+      const user = getDb().users.find((candidate) => candidate.email.toLowerCase() === email.toLowerCase());
+      if (!user || !user.pendingCode || user.pendingCode !== code) {
+        fail(400, 'INVALID_CODE', 'That code is not correct or has expired. Ask for a new code.');
+      }
+      delete user.pendingCode;
+      saveDb();
+      return { token: `mock-${user.id}`, user: { id: user.id, name: user.name, email: user.email } };
+    },
+
+    async resendCode() {
+      await pause();
     },
 
     async login({ email, password }) {
@@ -300,6 +319,9 @@ export function createMockApi(): Api {
       );
       if (!user) {
         fail(401, 'INVALID_CREDENTIALS', 'The email or password is not correct.');
+      }
+      if (user.pendingCode) {
+        fail(403, 'EMAIL_NOT_VERIFIED', 'Your email address is not confirmed yet. Enter the code we emailed you.');
       }
       return { token: `mock-${user.id}`, user: { id: user.id, name: user.name, email: user.email } };
     },

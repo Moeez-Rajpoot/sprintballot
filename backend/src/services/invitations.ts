@@ -239,6 +239,8 @@ export async function acceptInvitation(token: string, body: unknown) {
         }
 
         await projects.addMember(invitation.project_id, existingUser.id, 'TEAM_MEMBER', db);
+        // The invitation went to this email address, so the person has shown they own it.
+        await users.markEmailVerified(existingUser.id, db);
         await invitations.markUsed(invitation.id, db);
         return { token: signLoginToken(existingUser.id), user: publicUser(existingUser) };
       }

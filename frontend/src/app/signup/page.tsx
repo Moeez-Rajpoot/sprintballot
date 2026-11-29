@@ -31,7 +31,7 @@ export default function SignupPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Called when the form is sent: check the password, create the account, then open the dashboard.
+  // Called when the form is sent: check the password, create the account, then go to the "enter your code" page.
   async function submit(event: FormEvent) {
     event.preventDefault();
 
@@ -44,7 +44,8 @@ export default function SignupPage() {
     setError(null);
     try {
       await signup(name.trim(), email.trim(), password);
-      router.push('/dashboard');
+      // The code was emailed. The next page asks for it, and only then is the account active.
+      router.push(`/verify-email?email=${encodeURIComponent(email.trim())}`);
     } catch (err) {
       setError(plainErrorMessage(err));
       setBusy(false);

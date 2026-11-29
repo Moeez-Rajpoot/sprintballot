@@ -11,7 +11,9 @@ interface AuthValue {
   loading: boolean; // true while we find out if somebody is logged in
   loggedOut: boolean; // true right after the person pressed "Log out"
   login(email: string, password: string): Promise<void>;
-  signup(name: string, email: string, password: string): Promise<void>;
+  signup(name: string, email: string, password: string): Promise<void>; // emails a code; does not log in yet
+  verifyEmail(email: string, code: string): Promise<void>; // the right code activates the account and logs in
+  resendCode(email: string): Promise<void>;
   acceptInvite(token: string, password: string): Promise<void>;
   logout(): void;
   refresh(): Promise<void>;
@@ -76,8 +78,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
 
       async signup(name: string, email: string, password: string) {
-        const result = await getApi().signup({ name, email, password });
+        // No token yet: the account is only active after the emailed code is entered.
+        await getApi().signup({ name, email, password });
+      },
+
+      async verifyEmail(email: string, code: string) {
+        const result = await getApi().verifyEmail({ email, code });
         await finishLogin(result);
+      },
+
+      async resendCode(email: string) {
+        await getApi().resendCode({ email });
       },
 
       async acceptInvite(token: string, password: string) {

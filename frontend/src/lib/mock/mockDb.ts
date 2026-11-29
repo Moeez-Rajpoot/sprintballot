@@ -11,6 +11,7 @@ export interface DbUser {
   password: string; // saved as plain text: this is only a fake database for demos
   walletAddress: string | null;
   canCreateProjects: boolean;
+  pendingCode?: string; // set while the email is not confirmed yet (the mock always uses 123456)
 }
 
 export interface DbMember {

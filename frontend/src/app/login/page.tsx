@@ -5,7 +5,7 @@ import { Suspense, useState, type FormEvent } from 'react';
 import { ErrorAlert, Field } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { IS_MOCK } from '@/lib/config';
-import { plainErrorMessage } from '@/lib/errors';
+import { ApiError, plainErrorMessage } from '@/lib/errors';
 
 const features = [
   {
@@ -73,7 +73,7 @@ function HeroPanel() {
 }
 
 function LoginForm() {
-  const { login } = useAuth();
+  const { login, resendCode } = useAuth();
   const router = useRouter();
   // Redirect target requested before login.
   const pageAfterLogin = useSearchParams().get('next');
@@ -96,6 +96,16 @@ function LoginForm() {
       }
       router.push(destination);
     } catch (err) {
+      // The password was right but the email was never confirmed: send a fresh code and ask for it.
+      if (err instanceof ApiError && err.code === 'EMAIL_NOT_VERIFIED') {
+        try {
+          await resendCode(email.trim());
+        } catch {
+          // Too soon after the last code, or the mail failed. The next page lets the person ask again.
+        }
+        router.push(`/verify-email?email=${encodeURIComponent(email.trim())}`);
+        return;
+      }
       setError(plainErrorMessage(err));
       setBusy(false);
     }

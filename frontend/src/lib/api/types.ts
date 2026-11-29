@@ -1,14 +1,16 @@
 // The list of things the front end asks the back end to do.
 // There is one real implementation (http.ts) and one in-browser fake (mock/mockApi.ts).
 import type {
-  AppConfig, AuthResult, Decision, HistoryEntry, Invitation, InvitationInfo, Item, Member, NewProposal,
+  AppConfig, AuthResult, SignupResult, Decision, HistoryEntry, Invitation, InvitationInfo, Item, Member, NewProposal,
   PendingInvitation, Project, Proposal, Sprint, User, WalletNonce,
 } from '../types';
 
 export interface Api {
   getConfig(): Promise<AppConfig>;
 
-  signup(input: { name: string; email: string; password: string }): Promise<AuthResult>;
+  signup(input: { name: string; email: string; password: string }): Promise<SignupResult>; // emails a 6-digit code
+  verifyEmail(input: { email: string; code: string }): Promise<AuthResult>; // the right code activates the account and logs in
+  resendCode(input: { email: string }): Promise<void>;
   login(input: { email: string; password: string }): Promise<AuthResult>;
   me(): Promise<User>;
   walletNonce(): Promise<WalletNonce>;

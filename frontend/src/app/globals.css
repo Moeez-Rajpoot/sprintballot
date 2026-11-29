@@ -3658,6 +3658,19 @@ td.num, th.num { text-align: right; }
   color: var(--brand-text);
 }
 
+/* A button that looks like a link (used for "Send a new code") */
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--brand-text);
+  cursor: pointer;
+}
+.link-button:hover:not(:disabled) { color: var(--brand-dark); text-decoration: underline; }
+.link-button:disabled { color: var(--muted); cursor: default; }
+
 /* Legacy — keep for signup page until it's updated */
 .auth-box {
   max-width: 440px;

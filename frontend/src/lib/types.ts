@@ -21,6 +21,12 @@ export interface User {
 }
 
 // The answer to signing up or logging in.
+// What sign up answers: the account is not active until the emailed code is entered.
+export interface SignupResult {
+  verificationRequired: true;
+  email: string;
+}
+
 export interface AuthResult {
   token: string;
   user: { id: string; name: string; email: string };

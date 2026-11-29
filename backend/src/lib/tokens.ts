@@ -24,6 +24,16 @@ export function newNonce(): string {
   return crypto.randomBytes(16).toString('hex');
 }
 
+// A random 6-digit code for confirming an email address, for example "042917".
+export function newVerificationCode(): string {
+  return String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
+}
+
+// The hash that is stored instead of the code. The user id is mixed in, so the same code gives a different hash per user.
+export function hashVerificationCode(userId: string, code: string): string {
+  return hashToken(`${userId}:${code}`);
+}
+
 // A login token that is valid for 12 hours. The user id is stored inside it.
 export function signLoginToken(userId: string): string {
   return jwt.sign({}, jwtSecret(), { subject: userId, expiresIn: '12h' });

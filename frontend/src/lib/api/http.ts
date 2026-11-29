@@ -77,6 +77,8 @@ export function createHttpApi(baseUrl: string = process.env.NEXT_PUBLIC_API_URL 
 
     // ---- Account ----
     signup: (input) => post('/auth/signup', input),
+    verifyEmail: (input) => post('/auth/verify-email', input),
+    resendCode: async (input) => { await post('/auth/resend-code', input); },
     login: (input) => post('/auth/login', input),
     me: () => get('/me'),
     walletNonce: () => get('/me/wallet-nonce'),

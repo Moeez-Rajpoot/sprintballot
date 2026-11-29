@@ -99,6 +99,7 @@ export function mailSettings(): MailSettings | null {
 interface Deployment {
   address?: string;
   chainId?: number;
+  projectManager?: string;
 }
 
 // The deployment file is read each time, so deploying after the API has started still works.
@@ -120,6 +121,15 @@ export function contractAddress(): string | null {
     return fromEnvironment;
   }
   return readDeployment().address || null;
+}
+
+// The wallet that is the Project Manager of the smart contract (written by the deploy script), or null when unknown.
+export function projectManagerAddress(): string | null {
+  const fromEnvironment = process.env.PROJECT_MANAGER_ADDRESS;
+  if (fromEnvironment) {
+    return fromEnvironment;
+  }
+  return readDeployment().projectManager || null;
 }
 
 export function chainId(): number {
