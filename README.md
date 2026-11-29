@@ -95,14 +95,3 @@ This reproduces the example from the project flow document. Use a separate priva
 11. **Try the failure path.** Create a second proposal with quorum 4, let only one member vote, fast-forward, close, then press **Finalise result**: the chain refuses with a quorum message. Press **Mark as failed**: no sprint plan is made and the proposal is not in the history.
 12. **Try the invitation flow.** As the Project Manager open **Team**, invite a new person. The link appears on the page (no real email is sent; the "email" is also in `GET /api/dev/mailbox`). Open the link in a private window and choose a password. The Project Manager never sees it.
 
-## Troubleshooting
-
-- **Postgres is down:** `scripts/dev-up.sh` starts it, or start your local PostgreSQL 16 service on port 5433.
-- **A port is already in use:** run `scripts/dev-down.sh`. The scripts only stop processes they started themselves.
-- **The chain was restarted:** a fresh Hardhat node has no contract. `scripts/dev-up.sh` notices this and deploys again. Old proposals in the database then no longer exist on the chain; use a fresh proposal.
-- **Voting window problems:** the chain clock, not your computer clock, decides. Use the Dev tools box to move it.
-- **Logs:** `.run/hardhat.log`, `.run/backend.log`, `.run/frontend.log`.
-
-## Known limits (prototype)
-
-One member is one ballot; no weighted, quadratic or delegated voting. Ballots are public on the chain (wallet addresses are visible). Only a local Hardhat chain is supported. No real email is sent. MetaMask support is written but was not tried in this sandbox.
