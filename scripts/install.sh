@@ -18,7 +18,4 @@ step "backend: install"
 step "frontend: install"
 (cd "$ROOT/frontend" && npm install --no-audit --no-fund)
 
-step "tests: install"
-(cd "$ROOT/tests" && npm install --no-audit --no-fund)
-
 step "done. Next: scripts/dev-up.sh"

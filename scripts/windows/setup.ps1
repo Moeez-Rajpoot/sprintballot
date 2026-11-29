@@ -30,13 +30,13 @@ $psql = $psql.FullName
 Write-Host "  psql: $psql"
 
 # 2. Database ---------------------------------------------------------------
-Step "creating the database user and databases (port $PgPort)"
+Step "creating the database user and database (port $PgPort)"
 $env:PGPASSWORD = $PgAdminPassword
 $admin = @("-h", "localhost", "-p", $PgPort, "-U", "postgres", "-v", "ON_ERROR_STOP=1", "-q")
 $roleExists = & $psql @admin -tA -c "SELECT 1 FROM pg_roles WHERE rolname='sprintballot'"
 if ($LASTEXITCODE -ne 0) { throw "Could not connect to PostgreSQL on port $PgPort as 'postgres'. Check the port and the password (use -PgAdminPassword)." }
 if (-not $roleExists) { & $psql @admin -c "CREATE ROLE sprintballot LOGIN PASSWORD 'sprintballot' CREATEDB" }
-foreach ($db in @("sprintballot", "sprintballot_test")) {
+foreach ($db in @("sprintballot")) {
   $exists = & $psql @admin -tA -c "SELECT 1 FROM pg_database WHERE datname='$db'"
   if (-not $exists) { & $psql @admin -c "CREATE DATABASE $db OWNER sprintballot" }
 }

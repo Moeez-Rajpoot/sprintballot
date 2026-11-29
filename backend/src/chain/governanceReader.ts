@@ -1,6 +1,6 @@
 // Read-only access to the BacklogGovernance smart contract.
 // The back end never holds a private key and never sends a transaction: it only reads.
-// Everything the rest of the code needs is in the GovernanceReader interface, so tests can use a fake.
+// Everything the rest of the code needs is in the GovernanceReader interface.
 import { Contract, FetchRequest, Interface, JsonRpcProvider, Network } from 'ethers';
 import { GOVERNANCE_ABI } from './governanceAbi';
 import { chainId, contractAddress, rpcUrl } from '../config';

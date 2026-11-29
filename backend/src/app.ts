@@ -1,4 +1,4 @@
-// Express application factory. Accepts a custom chain reader for tests.
+// Express application factory.
 import cors from 'cors';
 import express from 'express';
 import { frontendUrl } from './config';

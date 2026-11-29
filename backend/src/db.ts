@@ -47,7 +47,7 @@ export async function withTransaction<T>(work: (db: Db) => Promise<T>): Promise<
   }
 }
 
-// Closes all connections. Used when the server stops and at the end of the tests.
+// Closes all connections. Used when the server stops.
 export async function closePool(): Promise<void> {
   if (pool) {
     await pool.end();

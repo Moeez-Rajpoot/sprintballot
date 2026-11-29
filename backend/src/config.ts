@@ -13,10 +13,6 @@ export function isProduction(): boolean {
   return process.env.NODE_ENV === 'production';
 }
 
-export function isTest(): boolean {
-  return process.env.NODE_ENV === 'test';
-}
-
 export function databaseUrl(): string {
   return process.env.DATABASE_URL || 'postgres://sprintballot@localhost:5433/sprintballot';
 }
@@ -29,7 +25,7 @@ export function jwtSecret(): string {
   if (isProduction()) {
     throw new Error('JWT_SECRET must be set in production');
   }
-  // Development and tests only. Never used in production.
+  // Development only. Never used in production.
   return 'dev-only-secret-not-for-production';
 }
 
@@ -51,11 +47,8 @@ export function devWalletEnabled(): boolean {
   return process.env.DEV_WALLET === 'true';
 }
 
-// How much work bcrypt does for each password. Lower in tests so they run fast.
+// How much work bcrypt does for each password.
 export function bcryptCost(): number {
-  if (isTest()) {
-    return 4;
-  }
   return 12;
 }
 

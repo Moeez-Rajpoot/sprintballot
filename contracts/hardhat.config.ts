@@ -7,7 +7,7 @@ const config: HardhatUserConfig = {
     settings: { optimizer: { enabled: true, runs: 200 } },
   },
   networks: {
-    // "hardhat" is the in-process network used by the tests.
+    // "hardhat" is the in-process network.
     // "localhost" is the node started with `npm run node`.
     localhost: { url: "http://127.0.0.1:8545", chainId: 31337 },
   },

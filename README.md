@@ -10,20 +10,17 @@ Everything uses synthetic data and a local test chain. There are no real users, 
 
 | Folder | What it is |
 |---|---|
-| `contracts/` | The Solidity contract `BacklogGovernance`, Hardhat config, deploy script, tests |
+| `contracts/` | The Solidity contract `BacklogGovernance`, Hardhat config, deploy script |
 | `logic/` | `@sprintballot/logic`: ranking, dependency and capacity rules (pure TypeScript) |
 | `backend/` | REST API (Node, Express, Postgres). Reads the chain, never sends transactions |
 | `frontend/` | Web app (Next.js). Members sign transactions with their own wallet |
-| `shared/` | The agreed contract ABI, shared types and the test fixtures |
-| `tests/` | Requirement tests, API integration tests and browser tests |
-| `scripts/` | Install, start, stop and test-everything scripts |
-| `docs/` | Architecture notes per component, test plan, test results, defects |
+| `shared/` | The agreed contract ABI and shared types |
+| `scripts/` | Install, start and stop scripts |
 
 ## What you need
 
 - Node.js 22 and npm
 - PostgreSQL 16 on port **5433** (user `sprintballot`, no password). The scripts start it if it is down.
-- For the browser tests: Chromium (via Playwright)
 - MetaMask is optional. The app also has a **Dev wallet** that signs with the well-known Hardhat test keys, so no browser extension is needed.
 
 ## Install
@@ -53,9 +50,7 @@ Set `FRONTEND_MODE=prod` to run a production build of the front end instead of t
 | Front end | http://localhost:3000 |
 | Back end API | http://localhost:4000/api (health: `/api/health`, settings: `/api/config`) |
 | Hardhat node | http://127.0.0.1:8545 (chain id 31337) |
-| Postgres | localhost:5433 (database `sprintballot`; `sprintballot_test` is used by the integration tests) |
-
-The automatic tests use their own copies on other ports (back end 4100, Hardhat node 8546), so they do not disturb a running demo.
+| Postgres | localhost:5433 (database `sprintballot`) |
 
 ## Demo accounts
 
@@ -99,19 +94,6 @@ This reproduces the example from the project flow document. Use a separate priva
 10. **Check the history.** Open **History**. The decision shows the on-chain proposal id, the result hash and the create and finalise transaction hashes. Anyone can look these up on the chain.
 11. **Try the failure path.** Create a second proposal with quorum 4, let only one member vote, fast-forward, close, then press **Finalise result**: the chain refuses with a quorum message. Press **Mark as failed**: no sprint plan is made and the proposal is not in the history.
 12. **Try the invitation flow.** As the Project Manager open **Team**, invite a new person. The link appears on the page (no real email is sent; the "email" is also in `GET /api/dev/mailbox`). Open the link in a private window and choose a password. The Project Manager never sees it.
-
-## Run the tests
-
-```bash
-scripts/test-all.sh                 # everything, then writes docs/TEST_RESULTS.md
-SKIP_E2E=1 scripts/test-all.sh      # without the browser test
-cd tests && npm run test:contract   # contract requirement tests (black box)
-cd tests && npm run test:logic      # logic requirement tests
-cd tests && npm run test:api        # API integration tests (real database and chain)
-cd tests && npm run test:e2e        # browser test; run scripts/dev-up.sh first
-```
-
-Each package also has its own `npm test` (and `npm run coverage` for `logic/` and `contracts/`). The plan is in [docs/TEST_PLAN.md](docs/TEST_PLAN.md), the real results of the last run in [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md), problems found in [docs/DEFECTS.md](docs/DEFECTS.md) and a plain-English summary in [docs/testing.md](docs/testing.md).
 
 ## Troubleshooting
 

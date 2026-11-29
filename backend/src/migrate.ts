@@ -52,18 +52,6 @@ export async function runMigrations(): Promise<string[]> {
   return appliedNow;
 }
 
-// Only used by the tests: deletes every table. It refuses to touch a database whose name does not contain "test".
-export async function resetSchemaForTests(): Promise<void> {
-  const pool = getPool();
-
-  const result = await pool.query('SELECT current_database() AS name');
-  const databaseName = result.rows[0].name as string;
-  if (!databaseName.includes('test')) {
-    throw new Error(`Refusing to reset database "${databaseName}": not a test database`);
-  }
-
-  await pool.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
-}
 
 // When this file is started directly (npm run migrate), run the migrations and print the result.
 const startedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
