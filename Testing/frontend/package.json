@@ -1,0 +1,20 @@
+{
+  "name": "sprintballot-frontend-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Basic tests for the SprintBallot front end (unit tests and security tests)",
+  "scripts": {
+    "test:unit": "vitest run",
+    "test:security": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@testing-library/react": "^16.3.0",
+    "ethers": "^6.13.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vitest": "^3.2.0"
+  }
+}

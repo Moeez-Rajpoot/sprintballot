@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { ErrorAlert, Field } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
+import { INVALID_EMAIL_MESSAGE, isValidEmail } from '@/lib/email';
 import { plainErrorMessage } from '@/lib/errors';
 
 // The logo and the name at the top of the page.
@@ -34,6 +35,11 @@ export default function SignupPage() {
   // Called when the form is sent: check the password, create the account, then go to the "enter your code" page.
   async function submit(event: FormEvent) {
     event.preventDefault();
+
+    if (!isValidEmail(email)) {
+      setError(INVALID_EMAIL_MESSAGE);
+      return;
+    }
 
     if (password.length < 8) {
       setError('The password must have at least 8 characters.');

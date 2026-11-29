@@ -9,6 +9,7 @@ import { getChain, getDb, saveDb, uuid, type DbProposal, type DbUser } from './m
 import { STATE, type ChainProposal } from './mockChain';
 import { planSprint } from './mockSprint';
 import { isoToUnix, unixToIso } from '../format';
+import { INVALID_EMAIL_MESSAGE, isValidEmail } from '../email';
 
 export const MOCK_CONTRACT_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
 
@@ -275,6 +276,10 @@ export function createMockApi(): Api {
       await pause();
       const db = getDb();
 
+      if (!isValidEmail(email)) {
+        fail(400, 'VALIDATION_ERROR', INVALID_EMAIL_MESSAGE);
+      }
+
       const emailIsTaken = db.users.some((user) => user.email.toLowerCase() === email.toLowerCase());
       if (emailIsTaken) {
         fail(409, 'EMAIL_TAKEN', 'An account with this email already exists.');
@@ -457,6 +462,9 @@ export function createMockApi(): Api {
     async createInvitation(projectId, { name, email }) {
       await pause();
       requirePm(projectId);
+      if (!isValidEmail(email)) {
+        fail(400, 'VALIDATION_ERROR', INVALID_EMAIL_MESSAGE);
+      }
       const db = getDb();
 
       const token = uuid().replace(/-/g, '') + uuid().replace(/-/g, '');

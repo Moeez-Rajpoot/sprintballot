@@ -8,7 +8,12 @@ $paths = @(
   "backend\node_modules", "contracts\node_modules", "frontend\node_modules", "logic\node_modules",
   "logic\dist",
   "contracts\deployments", "contracts\artifacts", "contracts\cache", "contracts\typechain-types",
-  "frontend\.next", "frontend\tsconfig.tsbuildinfo",
+  "frontend\.next", "frontend\.next-mock", "frontend\tsconfig.tsbuildinfo",
+  "Testing\frontend\node_modules", "Testing\frontend\test-results", "Testing\frontend\playwright-report",
+  "Testing\backend\node_modules", "Testing\logic\node_modules",
+  "Testing\contract\node_modules", "Testing\contract\cache", "Testing\contract\artifacts",
+  "Testing\system\node_modules", "Testing\system\.run", "Testing\system\test-results", "Testing\system\playwright-report",
+  "frontend\.next-e2e",
   ".run"
 )
 

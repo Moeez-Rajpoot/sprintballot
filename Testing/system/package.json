@@ -1,0 +1,19 @@
+{
+  "name": "sprintballot-system-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Full system tests for SprintBallot: the real back end, database, blockchain and contract working together",
+  "scripts": {
+    "test": "vitest run",
+    "test:workflow": "vitest run workflow",
+    "test:security": "vitest run security",
+    "test:browser": "node run-browser.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "ethers": "^6.13.0",
+    "pg": "^8.23.1",
+    "vitest": "^3.2.0"
+  }
+}

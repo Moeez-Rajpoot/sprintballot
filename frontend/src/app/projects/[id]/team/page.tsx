@@ -10,6 +10,7 @@ import { useToast } from '@/context/ToastContext';
 import { useWallet } from '@/context/WalletContext';
 import { useLoad } from '@/hooks/useLoad';
 import { getApi } from '@/lib/api';
+import { INVALID_EMAIL_MESSAGE, isValidEmail } from '@/lib/email';
 import { plainErrorMessage } from '@/lib/errors';
 import { formatDateTime, roleLabel, shortHex } from '@/lib/format';
 import type { Invitation, PendingInvitation } from '@/lib/types';
@@ -71,9 +72,15 @@ export default function TeamPage() {
   // The Project Manager sends an invitation. On success the invitation link is shown on the page.
   async function sendInvite(event: FormEvent) {
     event.preventDefault();
+    setInvite(null);
+
+    if (!isValidEmail(email)) {
+      setError(INVALID_EMAIL_MESSAGE);
+      return;
+    }
+
     setBusy(true);
     setError(null);
-    setInvite(null);
     try {
       const createdInvitation = await getApi().createInvitation(id, { name: name.trim(), email: email.trim() });
       setInvite(createdInvitation);

@@ -1,0 +1,20 @@
+{
+  "name": "sprintballot-contract-tests",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Basic tests for the BacklogGovernance smart contract (unit tests, workflow tests and security tests)",
+  "scripts": {
+    "test": "node run-tests.js",
+    "test:unit": "node run-tests.js unit",
+    "test:workflow": "node run-tests.js workflow",
+    "test:security": "node run-tests.js security"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.0",
+    "@nomicfoundation/hardhat-ethers": "^3.0.0",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.0",
+    "chai": "^4.3.0",
+    "ethers": "^6.13.0",
+    "hardhat": "^2.26.0"
+  }
+}
