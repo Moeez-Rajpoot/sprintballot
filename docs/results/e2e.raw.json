@@ -1,0 +1,463 @@
+{
+  "config": {
+    "configFile": "/sprintballot/tests/playwright.config.ts",
+    "rootDir": "/sprintballot/tests/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/sprintballot/.run/playwright-output",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/sprintballot/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "flow.spec.ts",
+      "file": "flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "End-to-end: the whole governance flow",
+          "file": "flow.spec.ts",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E-01 PM creates a proposal, members vote, voting closes, result is finalised and shown in the history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15763,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "PM logs in with the seeded account",
+                          "duration": 1140
+                        },
+                        {
+                          "title": "PM opens the demo project and connects the Dev wallet (account #0)",
+                          "duration": 765
+                        },
+                        {
+                          "title": "PM fills in the proposal form: six candidates in the agreed order, 3 choices each, quorum 4",
+                          "duration": 580
+                        },
+                        {
+                          "title": "the proposal is saved but not on the chain yet; PM creates it on chain",
+                          "duration": 322
+                        },
+                        {
+                          "title": "PM opens voting",
+                          "duration": 255
+                        },
+                        {
+                          "title": "four team members vote with their own wallets (alice, bob, carol, dave)",
+                          "duration": 10003
+                        },
+                        {
+                          "title": "PM sees 4 ballots but the vote counts stay hidden while voting is open",
+                          "duration": 434
+                        },
+                        {
+                          "title": "closing before the end time is refused with a plain message",
+                          "duration": 154
+                        },
+                        {
+                          "title": "PM fast-forwards the chain clock past the end time (Dev tools) and closes voting",
+                          "duration": 474
+                        },
+                        {
+                          "title": "after closing, the vote counts are shown and match the hand-calculated result",
+                          "duration": 65
+                        },
+                        {
+                          "title": "PM finalises; the sprint backlog appears with the expected items, order and points",
+                          "duration": 399
+                        },
+                        {
+                          "title": "the governance history shows the decision with its blockchain references",
+                          "duration": 470
+                        }
+                      ],
+                      "startTime": "2026-10-15T21:36:50.655Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-baabd6513da7786a8fc1",
+              "file": "flow.spec.ts",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "E-02 a team member who did not vote (erin) can read the result and the history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2139,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-15T21:37:06.939Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-baefc98694e546881d66",
+              "file": "flow.spec.ts",
+              "line": 177,
+              "column": 3
+            },
+            {
+              "title": "E-03 a team member sees the proposal list and cannot create proposals",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1760,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-15T21:37:09.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-c0fe45af3182afe6e56c",
+              "file": "flow.spec.ts",
+              "line": 189,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "End-to-end: login and invitations",
+          "file": "flow.spec.ts",
+          "line": 199,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E-10 a wrong password shows a plain-English error and does not log in",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 865,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-15T21:37:10.865Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-cea3843cede3dfd09d5f",
+              "file": "flow.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "E-11 the PM invites a member, the member chooses a password, and the PM never sees it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4287,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-15T21:37:11.740Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-bece3d4eec3eff42c9e2",
+              "file": "flow.spec.ts",
+              "line": 210,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "End-to-end: quorum failure and phone width",
+          "file": "flow.spec.ts",
+          "line": 247,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E-20 quorum not reached: finalise is refused in plain words, then the PM marks the proposal as failed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6232,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-15T21:37:16.045Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-dd71d6798e843aa43e5e",
+              "file": "flow.spec.ts",
+              "line": 248,
+              "column": 3
+            },
+            {
+              "title": "E-30 the login page and the proposal page fit a phone screen (no sideways scrolling)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1756,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-15T21:37:22.306Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-7a836300527e1bf8f887",
+              "file": "flow.spec.ts",
+              "line": 305,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "End-to-end: accessibility basics (WCAG 2 A and AA rules, automatic part)",
+          "file": "flow.spec.ts",
+          "line": 323,
+          "column": 6,
+          "specs": [
+            {
+              "title": "E-31 login, sign-up and the main pages have no serious accessibility problems",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11324,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-15T21:37:24.070Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-a7b5e66b68ac51499cf0",
+              "file": "flow.spec.ts",
+              "line": 333,
+              "column": 3
+            },
+            {
+              "title": "E-32 the login form can be used with the keyboard only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1163,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-10-15T21:37:35.403Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f353db48c569834dc22b-814329846ea762470021",
+              "file": "flow.spec.ts",
+              "line": 358,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-15T21:36:48.992Z",
+    "duration": 47728.80100000001,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

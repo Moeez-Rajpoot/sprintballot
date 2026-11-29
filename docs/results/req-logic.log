@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /sprintballot/tests
+
+ âœ“ src/logic/sprint.test.ts (47 tests) 23ms
+
+ Test Files  1 passed (1)
+      Tests  47 passed (47)
+   Start at  22:35:41
+   Duration  391ms (transform 99ms, setup 0ms, collect 120ms, tests 23ms, environment 0ms, prepare 56ms)
+
+JSON report written to /sprintballot/docs/results/req-logic.raw.json

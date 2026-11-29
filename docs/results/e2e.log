@@ -1,0 +1,14 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [chromium] › e2e/flow.spec.ts:22:3 › End-to-end: the whole governance flow › E-01 PM creates a proposal, members vote, voting closes, result is finalised and shown in the history (15.8s)
+  ✓  2 [chromium] › e2e/flow.spec.ts:177:3 › End-to-end: the whole governance flow › E-02 a team member who did not vote (erin) can read the result and the history (2.1s)
+  ✓  3 [chromium] › e2e/flow.spec.ts:189:3 › End-to-end: the whole governance flow › E-03 a team member sees the proposal list and cannot create proposals (1.8s)
+  ✓  4 [chromium] › e2e/flow.spec.ts:200:3 › End-to-end: login and invitations › E-10 a wrong password shows a plain-English error and does not log in (865ms)
+  ✓  5 [chromium] › e2e/flow.spec.ts:210:3 › End-to-end: login and invitations › E-11 the PM invites a member, the member chooses a password, and the PM never sees it (4.3s)
+  ✓  6 [chromium] › e2e/flow.spec.ts:248:3 › End-to-end: quorum failure and phone width › E-20 quorum not reached: finalise is refused in plain words, then the PM marks the proposal as failed (6.2s)
+  ✓  7 [chromium] › e2e/flow.spec.ts:305:3 › End-to-end: quorum failure and phone width › E-30 the login page and the proposal page fit a phone screen (no sideways scrolling) (1.8s)
+  ✓  8 [chromium] › e2e/flow.spec.ts:333:3 › End-to-end: accessibility basics (WCAG 2 A and AA rules, automatic part) › E-31 login, sign-up and the main pages have no serious accessibility problems (11.3s)
+  ✓  9 [chromium] › e2e/flow.spec.ts:358:3 › End-to-end: accessibility basics (WCAG 2 A and AA rules, automatic part) › E-32 the login form can be used with the keyboard only (1.2s)
+
+  9 passed (47.7s)

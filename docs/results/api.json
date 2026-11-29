@@ -1,0 +1,434 @@
+{
+  "name": "api",
+  "level": "integration",
+  "label": "API integration tests",
+  "exitCode": 0,
+  "passed": 84,
+  "failed": 0,
+  "skipped": 0,
+  "total": 84,
+  "tests": [
+    {
+      "title": "API: health and configuration A-01 GET /health answers ok",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: health and configuration A-02 GET /config gives the chain id, RPC URL, contract address and dev wallet flag",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-03 signup creates a Project Manager account; the password is never returned",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-04 signup with an email that already exists is refused with 409",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-05 signup with a short password is refused with 400 and the standard error body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-05 signup with an invalid email is refused with 400 and the standard error body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-05 signup with no name is refused with 400 and the standard error body",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-06 login with the right password returns a token and the user",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-07 login with a wrong password or an unknown email is refused with 401",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-08 GET /me needs a valid token and lists the projects with the role",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sign up, log in, who am I A-09 the database stores a password hash, not the password",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: linking a wallet A-10 the nonce message has the agreed format",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: linking a wallet A-11 a correct signature links the wallet and the address is stored checksummed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: linking a wallet A-12 a signature from a different wallet is refused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: linking a wallet A-13 a nonce can be used only once (replaying the same signature is refused)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: linking a wallet A-14 the same wallet cannot be linked to two different users",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: linking a wallet A-15 linking a wallet needs a logged-in user",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-20 the Project Manager invites a member: link, expiry and no password in the answer",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-21 the invitation \"email\" appears in the development mailbox and contains the link",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-22 the database keeps only the SHA-256 hash of the invitation token",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-23 viewing an invitation shows only name, email, project name and expiry",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-24 accepting sets the member's own password, joins them as TEAM_MEMBER and logs them in",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-25 the Project Manager can see the members but no password data",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-26 an invitation link can be used only once",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-27 an unknown invitation token gives 404 and reveals nothing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-28 an expired invitation is refused with 410",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-29 a password shorter than 8 characters is refused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-30 inviting an email that already has an account gives 409 on accept",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: invitations (the Project Manager never sees a password) A-31 a team member cannot invite anyone (403), and an outsider gets 404",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: settings that depend on the environment A-16 /config reports devWalletEnabled false when DEV_WALLET is not \"true\"",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: settings that depend on the environment A-17 in production mode the development mailbox is not available",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-80 syncing with the create transaction links the API proposal to the chain proposal",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-81 sync is idempotent: calling it again changes nothing",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-82 after the PM opens the proposal on chain, sync shows OPEN",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-83 members vote on chain; sync shows who has voted and the number of ballots, but no counts yet",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-84 a second vote by the same member is rejected by the chain, and nothing changes in the API",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-85 closing the proposal before the end time is rejected by the chain",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-86 after the end time the PM closes it; sync shows CLOSED and now the counts are visible",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-87 after finalise, sync saves a decision with the expected sprint backlog",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-88 the decision is linked to the chain record: on-chain id, result hash and finalise transaction",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-89 GET /decision returns the same decision, also for a team member",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-90 the history lists the finalised proposal, newest first, with its decision",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-91 syncing again after finalisation keeps exactly one, unchanged decision",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the full governance flow (F1, F7, F8, F9) A-92 a person outside the project cannot read the decision or the history",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: quorum not reached (F6) A-100 with 2 ballots and quorum 4, the chain refuses finalise and the API shows CLOSED without a decision",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: quorum not reached (F6) A-101 after markFailed the API shows FAILED, the counts, and still no decision",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: quorum not reached (F6) A-102 a failed proposal does not appear in the governance history",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: history with two decisions A-103 two finalised proposals both appear in the history, the newest first",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: several syncs at the same moment A-104 five simultaneous syncs right after finalise all succeed and leave exactly one decision",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the chain is the source of truth (sync safety checks) A-110 a transaction hash that does not exist is refused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the chain is the source of truth (sync safety checks) A-111 a transaction that did not create a proposal is refused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the chain is the source of truth (sync safety checks) A-112 the same create transaction cannot be used for two different API proposals",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the chain is the source of truth (sync safety checks) A-113 a chain proposal whose rules differ from the API proposal (other quorum) is refused with 409",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the chain is the source of truth (sync safety checks) A-114 when the chain cannot be reached, sync answers 502 CHAIN_UNAVAILABLE",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: the back end never holds private keys or sends transactions A-120 the back end source has no wallet creation, private keys or transaction sending",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: project access and roles A-40 a user who is not in a project gets 404 (not 403) for every project route",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: project access and roles A-41 a user can only list their own projects",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: project access and roles A-42 every project route needs a login (401 without a token)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: project access and roles A-43 a team member can read the project but cannot change backlog, sprints or proposals (403)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: project access and roles A-44 the member list has the 5 invited members with their linked wallets and the PM",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: project access and roles A-45 error answers always use { error: { code, message } }",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-50 the Project Manager can add, change and list items with the agreed JSON shape",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-51 story points 0 are refused with 400",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-51 story points 101 are refused with 400",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-51 story points 2.5 are refused with 400",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-51 story points -3 are refused with 400",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-51 story points \"five\" are refused with 400",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-52 story points 1 and 100 are accepted (the edges of the allowed range)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-53 the seeded dependencies are stored: login needs registration",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-54 an item cannot depend on itself",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-55 a dependency that would make a circle is refused (registration -> payment closes the loop)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-56 a dependency on an item from another project is refused",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: backlog items and dependencies A-57 dependencies can be replaced and cleared",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: sprints A-60 a sprint can be created, listed and changed; capacity must be a positive whole number",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: creating a proposal A-70 a new proposal is DRAFT_DB with candidates in the given order, item refs and eligible voters",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: creating a proposal A-71 the item reference of a candidate is keccak256 of the item uuid",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: creating a proposal A-72 the proposal cannot be created when nobody on the team has a linked wallet (NO_ELIGIBLE_VOTERS)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: creating a proposal A-73 a proposal needs 2 to 32 candidates, 1..itemCount selections and an end after the start",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: creating a proposal A-74 only items of this project can be candidates",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: creating a proposal A-75 a team member can read a proposal but sees no counts before voting has closed",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: creating a proposal A-76 an outsider cannot sync or read the decision of a proposal (404)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: items used by proposals, and frozen candidate data A-77 changing an item after a proposal was created does not change the proposal (candidates are a frozen copy)",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: items used by proposals, and frozen candidate data A-58 an item that is a candidate of a proposal can be deleted only while the proposal is DRAFT_DB, and never gives a server error",
+      "status": "passed",
+      "message": ""
+    },
+    {
+      "title": "API: items used by proposals, and frozen candidate data A-59 weird input never causes a server error (SQL-looking email, huge text, wrong types)",
+      "status": "passed",
+      "message": ""
+    }
+  ],
+  "coverage": null,
+  "finishedAt": "2026-10-15T21:36:01.057Z"
+}

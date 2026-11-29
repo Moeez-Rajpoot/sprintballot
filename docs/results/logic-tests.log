@@ -1,0 +1,35 @@
+
+> @sprintballot/logic@0.1.0 coverage
+> vitest run --coverage
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 /sprintballot/logic
+      Coverage enabled with v8
+
+ âœ“ test/sprint.test.ts (28 tests) 21ms
+ âœ“ test/property.test.ts (4 tests) 499ms
+   âœ“ property checks on random projects > holds for 400 generated projects 368ms
+ âœ“ test/validate.test.ts (9 tests) 7ms
+ âœ“ test/rank.test.ts (6 tests) 5ms
+ âœ“ test/tally.test.ts (9 tests) 6ms
+ âœ“ test/dist.test.ts (2 tests) 17ms
+ âœ“ test/ecommerce.test.ts (3 tests) 4ms
+
+ Test Files  7 passed (7)
+      Tests  61 passed (61)
+   Start at  22:34:34
+   Duration  2.59s (transform 181ms, setup 0ms, collect 269ms, tests 559ms, environment 1ms, prepare 431ms)
+
+ % Coverage report from v8
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |     100 |      100 |     100 |     100 |                   
+ graph.ts    |     100 |      100 |     100 |     100 |                   
+ index.ts    |     100 |      100 |     100 |     100 |                   
+ rank.ts     |     100 |      100 |     100 |     100 |                   
+ sprint.ts   |     100 |      100 |     100 |     100 |                   
+ tally.ts    |     100 |      100 |     100 |     100 |                   
+ validate.ts |     100 |      100 |     100 |     100 |                   
+-------------|---------|----------|---------|---------|-------------------

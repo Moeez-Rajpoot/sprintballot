@@ -1,0 +1,23 @@
+{
+  "name": "Tie in the vote: input order breaks the tie, story points never do",
+  "capacity": 10,
+  "items": [
+    { "id": "alpha", "title": "Alpha", "storyPoints": 8, "dependsOn": [] },
+    { "id": "beta",  "title": "Beta",  "storyPoints": 2, "dependsOn": [] },
+    { "id": "gamma", "title": "Gamma", "storyPoints": 5, "dependsOn": [] },
+    { "id": "delta", "title": "Delta", "storyPoints": 1, "dependsOn": [] }
+  ],
+  "votes": { "alpha": 2, "beta": 2, "gamma": 2, "delta": 1 },
+  "expectedRanking": ["alpha", "beta", "gamma", "delta"],
+  "expectedSprintBuildOrder": ["alpha", "beta"],
+  "expectedTotalPoints": 10,
+  "expectedSkipped": { "gamma": "DOES_NOT_FIT", "delta": "DOES_NOT_FIT" },
+  "reordered": {
+    "itemOrder": ["delta", "gamma", "beta", "alpha"],
+    "expectedRanking": ["gamma", "beta", "alpha", "delta"],
+    "expectedSprintBuildOrder": ["gamma", "beta", "delta"],
+    "expectedTotalPoints": 8,
+    "expectedSkipped": { "alpha": "DOES_NOT_FIT" }
+  },
+  "note": "Main case. Alpha, Beta and Gamma all have 2 votes, Delta has 1. The three tied items keep candidate order: Alpha (position 0), Beta (1), Gamma (2). Ranking = alpha, beta, gamma, delta. Capacity 10. Alpha 8 fits, remaining 2. Beta 2 fits, remaining 0 (exact fit allowed, total 10). Gamma 5 does not fit, Delta 1 does not fit (remaining 0). Build order alpha, beta. Total 10. Reordered case: candidate list is delta, gamma, beta, alpha with the same votes. The tied items (gamma, beta, alpha) now rank in that new order, and story points (alpha is the biggest) do not move it. Ranking = gamma, beta, alpha, delta. Gamma 5 fits, remaining 5. Beta 2 fits, remaining 3. Alpha 8 does not fit, skipped DOES_NOT_FIT. Delta 1 fits, remaining 2. Build order gamma, beta, delta, total 8."
+}

@@ -1,0 +1,16 @@
+
+> sprintballot-backend@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /sprintballot/backend
+
+
+ Test Files  8 passed (8)
+      Tests  82 passed (82)
+   Start at  22:34:47
+   Duration  13.70s (tests 75%, import 22%, transform 3%)
+
+    Isolate  8 workers spawned Â· ~105ms startup each (spawn + environment, per file)
+             at least ~738ms faster with isolate: false â€” reuses workers across files instead of one per file
+

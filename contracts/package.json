@@ -1,0 +1,19 @@
+{
+  "name": "@sprintballot/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BacklogGovernance smart contract for SprintBallot",
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.0.0",
+    "hardhat": "^2.26.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}

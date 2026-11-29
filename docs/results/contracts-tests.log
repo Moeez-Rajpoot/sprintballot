@@ -1,0 +1,141 @@
+
+> @sprintballot/contracts@0.1.0 coverage
+> hardhat coverage
+
+
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> BacklogGovernance.sol
+
+Compilation:
+============
+
+Generating typings for: 1 artifacts in dir: typechain-types for target: ethers-v6
+Successfully generated 6 typings!
+Compiled 1 Solidity file successfully (evm target: paris).
+
+Network Info
+============
+> HardhatEVM: v2.29.1
+> network:    hardhat
+
+
+
+  BacklogGovernance
+    deployment
+      ✔ sets the project manager and starts with no proposals (281ms)
+      ✔ holds no ether and refuses to receive any
+    createProposal
+      ✔ lets the Project Manager create a DRAFT proposal with id 1, then 2 (71ms)
+      ✔ rejects a caller who is not the Project Manager
+      parameter rules
+        ✔ rejects fewer than 2 items
+        ✔ rejects zero items
+        ✔ accepts exactly 2 items
+        ✔ accepts exactly 32 items
+        ✔ rejects more than 32 items
+        ✔ rejects no voters
+        ✔ accepts one voter
+        ✔ accepts exactly 200 voters (535ms)
+        ✔ rejects 201 voters (74ms)
+        ✔ rejects the zero address as a voter
+        ✔ rejects a repeated voter
+        ✔ rejects maxSelections of 0
+        ✔ accepts maxSelections equal to the item count
+        ✔ rejects maxSelections above the item count
+        ✔ rejects endTime equal to startTime
+        ✔ rejects endTime before startTime
+        ✔ rejects endTime already in the past
+        ✔ accepts a start time in the past if the end is in the future
+        ✔ accepts quorum 0 (no quorum)
+        ✔ accepts quorum equal to the number of voters
+        ✔ rejects quorum above the number of voters
+    openProposal
+      ✔ moves DRAFT to OPEN and emits ProposalOpened
+      ✔ rejects a caller who is not the Project Manager
+      ✔ rejects opening twice
+      ✔ rejects an unknown proposal id
+    vote
+      ✔ records a valid ballot, counts one vote per picked item and emits VoteCast (48ms)
+      ✔ reports who is eligible
+      ✔ rejects a vote while the proposal is still DRAFT
+      ✔ rejects a vote on an unknown proposal
+      voting window
+        ✔ rejects a vote before the start time
+        ✔ accepts a vote exactly at the start time
+        ✔ accepts a vote in the last second before the end time
+        ✔ rejects a vote exactly at the end time
+        ✔ rejects a late vote after the end time (still OPEN, not yet closed)
+        ✔ rejects a vote after the proposal is CLOSED
+      eligibility
+        ✔ rejects someone who is not on the voter list
+        ✔ rejects the Project Manager if they are not on the voter list
+        ✔ rejects a second vote from the same member and keeps the first ballot
+        ✔ lets every member vote once (63ms)
+      selections
+        ✔ accepts exactly maxSelections picks
+        ✔ rejects an empty ballot with InvalidSelection
+        ✔ rejects more picks than maxSelections
+        ✔ rejects an index equal to the item count
+        ✔ rejects a very large index
+        ✔ rejects the same item picked twice
+        ✔ a rejected ballot changes nothing and the member can still vote correctly
+        ✔ handles all 32 candidates, including positions above 7 and 31 (64ms)
+    closeProposal
+      ✔ rejects closing before the end time
+      ✔ closes at or after the end time and emits ProposalClosed
+      ✔ rejects a caller who is not the Project Manager
+      ✔ rejects closing a DRAFT proposal
+      ✔ rejects closing twice
+    finalise
+      ✔ finalises when ballots meet the quorum, storing the result hash (65ms)
+      ✔ finalises with quorum 0 even when nobody voted (39ms)
+      ✔ rejects finalising while the proposal is still OPEN (before close)
+      ✔ rejects finalising a DRAFT proposal
+      ✔ rejects finalising when the quorum was not met (58ms)
+      ✔ rejects a caller who is not the Project Manager (47ms)
+      ✔ rejects finalising twice (39ms)
+      ✔ gives different hashes for different results (76ms)
+    markFailed
+      ✔ marks a closed proposal FAILED when ballots are below the quorum
+      ✔ rejects markFailed when the quorum was met
+      ✔ rejects markFailed with quorum 0 (nothing can fail)
+      ✔ rejects markFailed before the proposal is CLOSED
+      ✔ rejects a caller who is not the Project Manager
+      ✔ rejects markFailed twice, and finalise after FAILED (38ms)
+    reading results
+      ✔ getResult works once FINALISED and matches the stored data (39ms)
+      ✔ getResult reverts in DRAFT, OPEN, CLOSED and FAILED
+      ✔ getCounts works in any state, including while voting is open
+      ✔ getProposal and the other readers revert for an unknown id (including 0)
+    independent proposals
+      ✔ keeps votes and states separate between two proposals (42ms)
+    typed client (src/client.ts)
+      ✔ itemRef is keccak256 of the uuid text
+      ✔ getGovernance + parseProposalCreated work end to end
+      ✔ parseProposalCreated throws when the receipt has no such event
+      ✔ decodeContractError returns the custom error name
+
+  ABI match with shared/governanceAbi.ts
+    ✔ has exactly the same functions, events, errors and constructor
+    ✔ detects a difference (sanity check of the comparison itself)
+    ✔ uses the same state numbers as the Solidity enum
+
+
+  82 passing (3s)
+
+------------------------|----------|----------|----------|----------|----------------|
+File                    |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+------------------------|----------|----------|----------|----------|----------------|
+ contracts/             |      100 |      100 |      100 |      100 |                |
+  BacklogGovernance.sol |      100 |      100 |      100 |      100 |                |
+------------------------|----------|----------|----------|----------|----------------|
+All files               |      100 |      100 |      100 |      100 |                |
+------------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json

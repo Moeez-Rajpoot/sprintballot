@@ -1,0 +1,19 @@
+{
+  "name": "One-item project (logic accepts it; the contract needs at least 2 candidates)",
+  "capacity": 5,
+  "items": [
+    { "id": "only", "title": "Only Item", "storyPoints": 5, "dependsOn": [] }
+  ],
+  "votes": { "only": 2 },
+  "expectedRanking": ["only"],
+  "expectedSprintBuildOrder": ["only"],
+  "expectedTotalPoints": 5,
+  "expectedSkipped": {},
+  "variants": [
+    { "label": "capacity too small", "capacity": 4, "votes": { "only": 2 },
+      "expectedSprintBuildOrder": [], "expectedTotalPoints": 0, "expectedSkipped": { "only": "TOO_LARGE" } },
+    { "label": "no votes", "capacity": 5, "votes": { "only": 0 },
+      "expectedSprintBuildOrder": [], "expectedTotalPoints": 0, "expectedSkipped": { "only": "NO_VOTES" } }
+  ],
+  "note": "One item, 5 points, 2 votes, capacity 5. Ranking: only. It fits exactly (5 <= 5), so it is selected, total 5, remaining 0. Variant 1: capacity 4, the item alone (5) is bigger than the whole sprint, so it is skipped as TOO_LARGE, total 0. Variant 2: capacity 5 but 0 votes and nothing needs it, so it is skipped as NO_VOTES, total 0. On the contract side, createProposal needs 2 to 32 candidates, so a one-candidate proposal must revert with InvalidParameters."
+}

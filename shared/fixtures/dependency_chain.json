@@ -1,0 +1,19 @@
+{
+  "name": "Whole dependency chain pulled in by one top-voted item",
+  "capacity": 32,
+  "items": [
+    { "id": "registration",  "title": "User Registration", "storyPoints": 3, "dependsOn": [] },
+    { "id": "login",         "title": "Login",             "storyPoints": 5, "dependsOn": ["registration"] },
+    { "id": "search",        "title": "Product Search",    "storyPoints": 5, "dependsOn": [] },
+    { "id": "cart",          "title": "Shopping Cart",     "storyPoints": 8, "dependsOn": ["login"] },
+    { "id": "payment",       "title": "Payment",           "storyPoints": 8, "dependsOn": ["cart"] },
+    { "id": "notifications", "title": "Notifications",     "storyPoints": 3, "dependsOn": [] }
+  ],
+  "votes": { "registration": 0, "login": 0, "search": 0, "cart": 0, "payment": 3, "notifications": 1 },
+  "expectedRanking": ["payment", "notifications", "registration", "login", "search", "cart"],
+  "expectedSprintBuildOrder": ["registration", "login", "cart", "payment", "notifications"],
+  "expectedTotalPoints": 27,
+  "expectedSkipped": { "search": "NO_VOTES" },
+  "expectedRequiredBy": { "registration": ["login"], "login": ["cart"], "cart": ["payment"] },
+  "note": "Same six items as the e-commerce example, capacity 32. Votes: payment 3, notifications 1, all others 0. Ranking: payment (3), notifications (1), then the zero-vote items by candidate position: registration, login, search, cart. Selection: payment needs cart (8), login (5) and registration (3) plus itself (8) = 24 <= 32, so all four are added with prerequisites first: registration, login, cart, payment. Remaining 8. Notifications 3 fits, remaining 5, build order ends with notifications. Registration, login and cart are already in. Search has 0 votes and nothing selected needs it, so it is skipped NO_VOTES (it would fit: 5 <= 5, so the reason is unambiguous). Total 3+5+8+8+3 = 27. Registration, login and cart have no votes, so their reason is REQUIRED_BY_OTHER; each one is needed at least by the item directly above it in the chain."
+}
