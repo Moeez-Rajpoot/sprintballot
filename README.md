@@ -51,6 +51,4 @@ Set `FRONTEND_MODE=prod` to run a production build of the front end instead of t
 | Back end API | http://localhost:4000/api (health: `/api/health`, settings: `/api/config`) |
 | Hardhat node | http://127.0.0.1:8545 (chain id 31337) |
 | Postgres | localhost:5433 (database `sprintballot`) |
-11. **Try the failure path.** Create a second proposal with quorum 4, let only one member vote, fast-forward, close, then press **Finalise result**: the chain refuses with a quorum message. Press **Mark as failed**: no sprint plan is made and the proposal is not in the history.
-12. **Try the invitation flow.** As the Project Manager open **Team**, invite a new person. The link appears on the page (no real email is sent; the "email" is also in `GET /api/dev/mailbox`). Open the link in a private window and choose a password. The Project Manager never sees it.
 
