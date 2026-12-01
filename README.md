@@ -51,3 +51,7 @@ Set `FRONTEND_MODE=prod` to run a production build of the front end instead of t
 | Back end API | http://localhost:4000/api (health: `/api/health`, settings: `/api/config`) |
 | Hardhat node | http://127.0.0.1:8545 (chain id 31337) |
 | Postgres | localhost:5433 (database `sprintballot`) |
+<<<<<<< HEAD
+=======
+
+>>>>>>> c34d910dac9aef97bd6a47bcbaf57cdfda1d18cf
